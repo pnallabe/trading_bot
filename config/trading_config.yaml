@@ -1,0 +1,86 @@
+# Trading Bot Configuration
+
+# IB Connection Settings
+ib_connection:
+  host: "127.0.0.1"
+  port: 7497  # Paper trading port (7496 for live)
+  client_id: 1
+  timeout: 30
+
+# Account Settings
+account:
+  initial_capital: 100000
+  max_position_size: 0.05  # 5% of portfolio per position
+  max_portfolio_risk: 0.02  # 2% max risk per trade
+  enable_paper_trading: true
+
+# Trading Parameters
+trading:
+  # Small-cap growth stocks filter
+  min_price: 5
+  max_price: 500
+  min_market_cap: 300000000  # $300M minimum
+  
+  # Position management
+  default_trade_size: 10000  # Dollar amount per trade
+  max_concurrent_positions: 10
+  stop_loss_percent: 0.05  # 5% stop loss
+  take_profit_percent: 0.15  # 15% take profit target
+  
+  # Risk parameters
+  max_drawdown: 0.10  # 10% max drawdown
+  use_trailing_stop: true
+  trailing_stop_percent: 0.03  # 3% trailing stop
+
+# Technical Indicators Settings
+indicators:
+  ema_fast: 12
+  ema_slow: 26
+  macd_signal: 9
+  rsi_period: 14
+  rsi_overbought: 70
+  rsi_oversold: 30
+  bollinger_period: 20
+  bollinger_std: 2
+
+# Strategy Settings
+strategies:
+  - name: "macd_rsi_crossover"
+    enabled: true
+    symbols: ["AAPL", "MSFT", "GOOG", "TSLA", "AMD", "NVDA"]
+    
+  - name: "bollinger_bands_breakout"
+    enabled: true
+    symbols: ["QQQ", "IWM", "VGT"]
+    
+  - name: "ema_momentum"
+    enabled: true
+    symbols: ["SPY", "QQQ", "DIA"]
+
+# Data Settings
+data:
+  bar_size: "5 mins"  # 1 min, 5 mins, 15 mins, 1 hour, 1 day
+  lookback_bars: 100
+  update_frequency_seconds: 60
+
+# Logging Settings
+logging:
+  level: "INFO"
+  log_file: "logs/trading_bot.log"
+  max_file_size_mb: 10
+  backup_count: 5
+
+# Dashboard Settings
+dashboard:
+  enabled: true
+  port: 8050
+  update_interval_seconds: 5
+  debug: false
+
+# Performance Tracking
+performance:
+  track_sharpe_ratio: true
+  track_max_drawdown: true
+  track_win_rate: true
+  benchmark_symbol: "SPY"
+  risk_free_rate: 0.04  # 4% annual
