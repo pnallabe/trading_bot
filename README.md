@@ -359,12 +359,26 @@ logger.error("Connection failed")
 
 ## Troubleshooting
 
+### API Not Available
+⚠️ **"API support is not available for accounts that support commission-free trading"**
+
+This is a **limitation with Interactive Brokers**, not a bug. If you have a commission-free account, API access is not supported.
+
+**Solutions:**
+1. **Upgrade to IB Pro Account** - Contact IB Support (requires minimum balance)
+2. **Switch to Alpaca** - FREE, easy integration, get started in 5 minutes
+3. **Use TD Ameritrade/Schwab** - Good alternative with free API access
+4. **Use Demo Mode** - Test strategies without any account requirements
+
+👉 **Full Documentation**: See [API_LIMITATIONS.md](docs/API_LIMITATIONS.md)
+
 ### Connection Issues
 1. **"Failed to connect to IB within X seconds"**
    - Ensure TWS/Gateway is running
    - Check port 7497 (7496 for live)
    - Verify firewall settings
    - Check `config/trading_config.yaml` for correct host/port
+   - Enable Socket API in TWS: Edit → Global Configuration → API → Settings
 
 2. **"Order ID not yet received from IB"**
    - Wait longer on startup
